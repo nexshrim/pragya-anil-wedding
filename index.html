@@ -62,7 +62,7 @@ html:not(.js) .env,html:not(.js) .tap{display:none}
 .scene{position:relative;min-height:100vh;min-height:100svh;overflow:hidden;display:grid;place-items:center;transform-origin:50% 42%}
 .js .film{height:calc(100vh + (8 - 1)*115vh);height:calc(100svh + (8 - 1)*115svh)}
 .js .stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#12020a}
-.js .scene{position:absolute;inset:0;min-height:0;will-change:transform,opacity}
+.js .scene{position:absolute;inset:0;min-height:0;will-change:transform,opacity;box-shadow:0 -18px 40px rgba(0,0,0,.55)}
 .wall{position:absolute;inset:0;background:var(--grain),var(--jaali),radial-gradient(95% 62% at 50% 38%,var(--c1) 0,var(--c2) 78%);background-size:180px,52px,auto;background-blend-mode:overlay,soft-light,normal}
 .wall::after{content:"";position:absolute;inset:0;background:radial-gradient(120% 90% at 50% 40%,transparent 45%,rgba(0,0,0,.55) 100%)}
 .toran{position:absolute;left:0;top:0;width:100%;height:78px;transform-origin:50% 0;animation:sway 6s ease-in-out infinite}
@@ -464,8 +464,8 @@ html:not(.js) .doors{display:none}
     scenes.forEach(function(sc, i){
       var dd = pos - i, t;
       if (dd <= -1 || dd >= 1){ sc.style.display = 'none'; }
-      else if (dd >= 0){ t = clamp((dd - .45)/.55); var o = 1 - clamp(t/.5); sc.style.display = o <= 0 ? 'none' : ''; sc.style.zIndex = 2; sc.style.opacity = o*o*(3 - 2*o); sc.style.transform = 'scale(' + (1 + 1.2*t*t) + ')'; }
-      else { t = clamp((dd + 1 - .45)/.55); var e = clamp((t - .5)/.5); e = e*e*(3 - 2*e); sc.style.display = e <= 0 ? 'none' : ''; sc.style.zIndex = 1; sc.style.opacity = e; sc.style.transform = 'scale(' + (.8 + .2*e) + ')'; }
+      else if (dd >= 0){ t = clamp((dd - .45)/.55); sc.style.display = ''; sc.style.zIndex = 1; sc.style.opacity = 1 - .5*t; sc.style.transform = 'scale(' + (1 - .05*t) + ')'; }
+      else { t = clamp((dd + 1 - .45)/.55); sc.style.display = t <= 0 ? 'none' : ''; sc.style.zIndex = 2; sc.style.opacity = 1; sc.style.transform = 'translate3d(0,' + ((1 - t)*100).toFixed(2) + '%,0)'; }
       var want = i === 0 ? true : pos > i - .2;
       if (want !== on[i]){ on[i] = want; if (want) tls[i].timeScale(1).play(); else tls[i].timeScale(2.2).reverse(); }
     });
@@ -514,13 +514,6 @@ html:not(.js) .doors{display:none}
   on[0] = true;
   var wt = gsap.to(walk, {pos:N - 1, ease:'none', onUpdate:function(){ render(); if (walk.pos > .12) openFirst(); mark(); }, scrollTrigger:{trigger:'.film', start:'top top', end:'bottom bottom', scrub:.6}});
   render(); mark();
-  // If scrolling stops part-way between two doorways, glide on to the next one, so two scenes are never left half-shown.
-  var settling = 0;
-  ScrollTrigger.addEventListener('scrollEnd', function(){
-    var st = wt.scrollTrigger; if (!st || !st.isActive || Date.now() - settling < 900) return;
-    var p = st.progress*(N - 1), f = p - Math.floor(p);
-    if (f > .45 && f < .985){ settling = Date.now(); goTo(Math.ceil(p)); }
-  });
 
   // ---------- depth: only the doorway in view turns, toward the pointer or a dragging finger ----------
   var stage = document.querySelector('.stage'), arches = scenes.map(function(sc){ return sc.querySelector('.arch'); });
