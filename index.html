@@ -2,7 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2C0610">
 <title>Pragya and Anil Wedding Invitation</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -179,6 +180,51 @@ html:not(.js) .doors{display:none}
 .rule{width:min(70vw,360px);height:1px;background:linear-gradient(90deg,transparent,var(--goldc),transparent);margin:clamp(40px,7vw,80px) 0}
 .credit{font-size:.72em;color:#C9B58C;margin-top:26px;max-width:46ch}
 .fam{letter-spacing:.2em;font-weight:700;color:var(--goldc);margin-top:6px}
+/* ---------- phones ---------- */
+@media (max-width:899px){
+  html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+  body{font-size:18px}
+  .ttl{font-size:min(8.6svh,15.5vw);white-space:nowrap}
+  .side .ttl{font-size:min(7.4svh,13vw)}
+  .rel{font-size:.9em}
+  .par{font-size:clamp(18px,2.6svh,24px)}
+  .side{max-width:84vw}
+  .famsc .lt.mb{opacity:.5}
+  .dt{font-size:.95em}.vn{font-size:.98em;max-width:30ch}
+  .lede{font-size:clamp(19px,2.7svh,26px)}
+  .gwrap{width:min(40vw,21svh,200px)}
+  .mantra{font-size:clamp(16px,2.3svh,22px)}
+  .tap,.cue{font-size:.8em}
+  .dots{right:2px;gap:2px}
+  .dots button{padding:7px 5px}
+  .dots button::after{width:7px;height:7px}
+  .dots span{display:none}
+  .mus{left:calc(10px + env(safe-area-inset-left));bottom:calc(12px + env(safe-area-inset-bottom))}
+  .after{padding:64px 18px calc(64px + env(safe-area-inset-bottom))}
+  .days{padding-left:26px;gap:28px}
+  .dayrow li a{grid-template-columns:5.2em 1fr;padding:12px 6px}
+  .dayrow li b{font-size:.95em}
+  .dayrow li span{font-size:1.32em}
+  .dayrow li i{font-size:.92em}
+  .dayrow li em{font-size:.78em}
+  .count{gap:18px}
+  .count span{font-size:.7em;letter-spacing:.14em}
+  .btn{padding:15px 30px}
+  .credit{font-size:.78em}
+}
+@media (max-width:899px) and (min-height:740px){
+  .arch{height:min(54svh,118vw)}
+  .s0 .arch{height:min(55svh,120vw)}
+  .comp{padding-top:88px}
+}
+@media (max-width:899px) and (max-height:700px){
+  .comp{padding-top:70px;gap:6px}
+  .arch{height:min(47svh,104vw)}
+  .s0 .arch{height:min(49svh,106vw)}
+  .tm{font-size:clamp(26px,4.4svh,40px)}
+  .orn{margin:0}
+  .toran{height:66px}
+}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}#petals{display:none}.toran,.lt,.lt::after,.sky i,.prop,.fz,.grays,.gan,.eseal,.mus.on,.ilamp,.halo,.ttl,.cue::after{animation:none}}
 </style>
 </head>
