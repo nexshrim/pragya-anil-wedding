@@ -64,6 +64,7 @@ html:not(.js) .env,html:not(.js) .tap{display:none}
 .film{position:relative}
 .snap{position:absolute;left:0;width:1px;height:1px;pointer-events:none;scroll-snap-align:start;scroll-snap-stop:always}
 html.js{scroll-snap-type:y mandatory}
+html.js.free{scroll-snap-type:none}
 .js .after{scroll-snap-align:start}
 .js .stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#12020a}
 .js .scene{position:absolute;inset:0;min-height:0;will-change:transform,opacity;box-shadow:0 -18px 40px rgba(0,0,0,.55)}
@@ -518,6 +519,10 @@ html:not(.js) .doors{display:none}
   on[0] = true;
   var wt = gsap.to(walk, {pos:N - 1, ease:'none', onUpdate:function(){ render(); if (walk.pos > .12) openFirst(); mark(); }, scrollTrigger:{trigger:'.film', start:'top top', end:'bottom bottom', scrub:.6}});
   render(); mark();
+  // Page stops apply only to the doorway walk. Once you reach the schedule, the rest of the page scrolls freely to the very bottom.
+  var rootEl = document.documentElement, aft = document.querySelector('.after'), isFree = false;
+  function freeCheck(){ var top = aft.offsetTop, y = window.scrollY, want = isFree ? y > top - 60 : y >= top - 2; if (want !== isFree){ isFree = want; rootEl.classList.toggle('free', want); } }
+  addEventListener('scroll', freeCheck, {passive:true}); addEventListener('resize', freeCheck); freeCheck();
 
   // ---------- depth: only the doorway in view turns, toward the pointer or a dragging finger ----------
   var stage = document.querySelector('.stage'), arches = scenes.map(function(sc){ return sc.querySelector('.arch'); });
