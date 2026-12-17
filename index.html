@@ -464,9 +464,9 @@ html:not(.js) .doors{display:none}
     scenes.forEach(function(sc, i){
       var dd = pos - i, t;
       if (dd <= -1 || dd >= 1){ sc.style.display = 'none'; }
-      else if (dd >= 0){ t = clamp((dd - .45)/.55); sc.style.display = t >= 1 ? 'none' : ''; sc.style.zIndex = 2; sc.style.opacity = 1 - t*t; sc.style.transform = 'scale(' + (1 + 1.5*t*t) + ')'; }
-      else { t = clamp((dd + 1 - .45)/.55); var e = t*t*(3 - 2*t); sc.style.display = t <= 0 ? 'none' : ''; sc.style.zIndex = 1; sc.style.opacity = e; sc.style.transform = 'scale(' + (.72 + .28*e) + ')'; }
-      var want = i === 0 ? true : pos > i - .22;
+      else if (dd >= 0){ t = clamp((dd - .45)/.55); var o = 1 - clamp(t/.5); sc.style.display = o <= 0 ? 'none' : ''; sc.style.zIndex = 2; sc.style.opacity = o*o*(3 - 2*o); sc.style.transform = 'scale(' + (1 + 1.2*t*t) + ')'; }
+      else { t = clamp((dd + 1 - .45)/.55); var e = clamp((t - .5)/.5); e = e*e*(3 - 2*e); sc.style.display = e <= 0 ? 'none' : ''; sc.style.zIndex = 1; sc.style.opacity = e; sc.style.transform = 'scale(' + (.8 + .2*e) + ')'; }
+      var want = i === 0 ? true : pos > i - .2;
       if (want !== on[i]){ on[i] = want; if (want) tls[i].timeScale(1).play(); else tls[i].timeScale(2.2).reverse(); }
     });
   }
@@ -512,8 +512,15 @@ html:not(.js) .doors{display:none}
     sv.addEventListener('click', function(e){ e.stopPropagation(); push(e); var r = sv.getBoundingClientRect(); burst(r.left + r.width/2, r.bottom - r.height*.3, 8); });
   });
   on[0] = true;
-  gsap.to(walk, {pos:N - 1, ease:'none', onUpdate:function(){ render(); if (walk.pos > .12) openFirst(); mark(); }, scrollTrigger:{trigger:'.film', start:'top top', end:'bottom bottom', scrub:.6}});
+  var wt = gsap.to(walk, {pos:N - 1, ease:'none', onUpdate:function(){ render(); if (walk.pos > .12) openFirst(); mark(); }, scrollTrigger:{trigger:'.film', start:'top top', end:'bottom bottom', scrub:.6}});
   render(); mark();
+  // If scrolling stops part-way between two doorways, glide on to the next one, so two scenes are never left half-shown.
+  var settling = 0;
+  ScrollTrigger.addEventListener('scrollEnd', function(){
+    var st = wt.scrollTrigger; if (!st || !st.isActive || Date.now() - settling < 900) return;
+    var p = st.progress*(N - 1), f = p - Math.floor(p);
+    if (f > .45 && f < .985){ settling = Date.now(); goTo(Math.ceil(p)); }
+  });
 
   // ---------- depth: only the doorway in view turns, toward the pointer or a dragging finger ----------
   var stage = document.querySelector('.stage'), arches = scenes.map(function(sc){ return sc.querySelector('.arch'); });
